@@ -1,0 +1,127 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      ".indexOn": [
+        "role",
+        "active",
+        "email"
+      ],
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('active').val() === true",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || (root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('active').val() === true))",
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('active').val() === true",
+        ".validate": "newData.hasChildren(['name', 'email', 'role', 'active']) && (newData.child('role').val() === 'admin' || newData.child('role').val() === 'judge') && newData.child('active').isBoolean()",
+        "lastLoginAt": {
+          ".write": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+        }
+      }
+    },
+    "projects": {
+      ".indexOn": [
+        "active",
+        "faculty",
+        "createdAt",
+        "developmentStage"
+      ],
+      ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'judge')",
+      "$projectId": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('active').val() === true",
+        ".validate": "newData.hasChildren(['projectId', 'title', 'students', 'faculty', 'reportUrl', 'active']) && newData.child('projectId').val() === $projectId && newData.child('active').isBoolean()"
+      }
+    },
+    "counters": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('active').val() === true",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('active').val() === true"
+    },
+    "evaluations": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'judge')",
+      "$projectId": {
+        "$judgeUid": {
+          "projectId": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (root.child('users').child(auth.uid).child('role').val() === 'judge' && auth.uid === $judgeUid && !data.exists()))",
+            ".validate": "newData.val() === $projectId"
+          },
+          "judgeUid": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (root.child('users').child(auth.uid).child('role').val() === 'judge' && auth.uid === $judgeUid && !data.exists()))",
+            ".validate": "newData.val() === $judgeUid"
+          },
+          "judgeName": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (root.child('users').child(auth.uid).child('role').val() === 'judge' && auth.uid === $judgeUid))",
+            ".validate": "newData.isString() && newData.val().length > 0"
+          },
+          "partA": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (root.child('users').child(auth.uid).child('role').val() === 'judge' && auth.uid === $judgeUid && !data.exists() && newData.exists() && newData.child('status').val() === 'submitted' && root.child('settings/exhibition/assessmentOpen').val() === true && root.child('settings/exhibition/currentStage').val() === 'A'))",
+            ".validate": "newData.hasChildren(['scores', 'total', 'status']) && newData.child('status').val() === 'submitted' && newData.child('total').isNumber() && newData.child('total').val() >= 0 && newData.child('total').val() <= 50"
+          },
+          "partB": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (root.child('users').child(auth.uid).child('role').val() === 'judge' && auth.uid === $judgeUid && !data.exists() && newData.exists() && newData.child('status').val() === 'submitted' && root.child('settings/exhibition/assessmentOpen').val() === true && root.child('settings/exhibition/currentStage').val() === 'AB'))",
+            ".validate": "newData.hasChildren(['scores', 'total', 'status']) && newData.child('status').val() === 'submitted' && newData.child('total').isNumber() && newData.child('total').val() >= 0 && newData.child('total').val() <= 30"
+          },
+          "partC": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (root.child('users').child(auth.uid).child('role').val() === 'judge' && auth.uid === $judgeUid && !data.exists() && newData.exists() && newData.child('status').val() === 'submitted' && root.child('settings/exhibition/assessmentOpen').val() === true && root.child('settings/exhibition/currentStage').val() === 'ABC'))",
+            ".validate": "newData.hasChildren(['scores', 'total', 'status']) && newData.child('status').val() === 'submitted' && newData.child('total').isNumber() && newData.child('total').val() >= 0 && newData.child('total').val() <= 35"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "settings": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'judge')",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('active').val() === true"
+    },
+    "announcements": {
+      ".indexOn": [
+        "createdAt"
+      ],
+      ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'judge')",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('active').val() === true"
+    },
+    "auditLogs": {
+      ".indexOn": [
+        "timestamp",
+        "action",
+        "projectId"
+      ],
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('active').val() === true",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('active').val() === true"
+    },
+    "evaluationsV2": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'judge')",
+      "$projectId": {
+        "$judgeUid": {
+          "projectId": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (root.child('users').child(auth.uid).child('role').val() === 'judge' && auth.uid === $judgeUid && !data.exists()))",
+            ".validate": "newData.val() === $projectId"
+          },
+          "judgeUid": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (root.child('users').child(auth.uid).child('role').val() === 'judge' && auth.uid === $judgeUid && !data.exists()))",
+            ".validate": "newData.val() === $judgeUid"
+          },
+          "judgeName": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (root.child('users').child(auth.uid).child('role').val() === 'judge' && auth.uid === $judgeUid))",
+            ".validate": "newData.isString() && newData.val().length > 0"
+          },
+          "partA": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (root.child('users').child(auth.uid).child('role').val() === 'judge' && auth.uid === $judgeUid && !data.exists() && newData.exists() && newData.child('status').val() === 'submitted' && root.child('settings/exhibition/assessmentOpen').val() === true && root.child('settings/exhibition/currentStage').val() === 'A'))",
+            ".validate": "newData.hasChildren(['scores', 'total', 'status']) && newData.child('status').val() === 'submitted' && newData.child('total').isNumber() && newData.child('total').val() >= 0 && newData.child('total').val() <= 50"
+          },
+          "partB": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (root.child('users').child(auth.uid).child('role').val() === 'judge' && auth.uid === $judgeUid && !data.exists() && newData.exists() && newData.child('status').val() === 'submitted' && root.child('settings/exhibition/assessmentOpen').val() === true && root.child('settings/exhibition/currentStage').val() === 'AB'))",
+            ".validate": "newData.hasChildren(['scores', 'total', 'status']) && newData.child('status').val() === 'submitted' && newData.child('total').isNumber() && newData.child('total').val() >= 0 && newData.child('total').val() <= 30"
+          },
+          "partC": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (root.child('users').child(auth.uid).child('role').val() === 'judge' && auth.uid === $judgeUid && !data.exists() && newData.exists() && newData.child('status').val() === 'submitted' && root.child('settings/exhibition/assessmentOpen').val() === true && root.child('settings/exhibition/currentStage').val() === 'ABC'))",
+            ".validate": "newData.hasChildren(['scores', 'total', 'status']) && newData.child('status').val() === 'submitted' && newData.child('total').isNumber() && newData.child('total').val() >= 0 && newData.child('total').val() <= 35"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}

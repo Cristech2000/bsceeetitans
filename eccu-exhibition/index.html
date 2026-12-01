@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECCU Engineering Exhibition 2026 | Official Judging Portal</title>
+  <link rel="icon" type="image/png" href="./assets/eccu-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <!-- Initial Session Verification Loader -->
+  <div id="authLoader" class="auth-loader" role="status" aria-live="polite">
+    <img src="./assets/eccu-logo.png" alt="ECCU Crest" />
+    <div class="spinner"></div>
+    <div style="font-size:13.5px;color:#d6e1ef;letter-spacing:0.03em;">
+      Verifying Chuka University ECCU credentials…
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       AUTHENTICATION PORTAL (JUDGE & ADMINISTRATOR LOGIN)
+       =================================================================== -->
+  <section id="loginView" class="login-screen hidden">
+    <div class="login-brand-panel">
+      <div>
+        <div class="login-brand-top">
+          <img src="./assets/eccu-logo.png" alt="Engineering Club of Chuka University Logo" class="login-crest" />
+          <div>
+            <div class="inst-kicker">Chuka University · Faculty of Science, Engineering &amp; Technology</div>
+            <h1>ECCU Engineering Exhibition 2026</h1>
+          </div>
+        </div>
+
+        <div class="login-theme-banner">
+          <strong>Exhibition Theme:</strong> Student Innovations for Real-World Solutions
+        </div>
+
+        <p style="color:#d6e1ef;font-size:14.5px;max-width:540px;margin:0 0 18px;">
+          Official digital evaluation, technical report review, and exhibition scoring platform governed by the
+          <strong>ECCU Official Project Evaluation &amp; Judging Framework (80-Mark Standard)</strong>.
+        </p>
+
+        <div class="login-specs">
+  <div class="login-spec-item">
+    <div class="k">Exhibition Date & Venue</div>
+    <div class="v">Fri, 4 Dec 2026 · BSL001</div>
+  </div>
+
+  <div class="login-spec-item">
+    <div class="k">Evaluation Structure</div>
+    <div class="v">Part A (50) · Part B (30)</div>
+  </div>
+
+  <div class="login-spec-item">
+    <div class="k">Scoring Precision</div>
+    <div class="v">0.5-Mark Increments · Unrounded Means</div>
+  </div>
+</div>
+      </div>
+
+      <div class="login-brand-footer">
+        <span>Engineering Club of Chuka University (ECCU)</span>
+        <span>Design, Build &amp; Perfect</span>
+      </div>
+    </div>
+
+    <div class="login-form-panel">
+      <div class="login-card">
+        <div class="role-switcher" role="tablist" aria-label="Select sign-in portal">
+          <button type="button" id="roleTabJudge" class="role-tab active" role="tab" aria-selected="true">
+            Judge Portal Sign-In
+          </button>
+          <button type="button" id="roleTabAdmin" class="role-tab" role="tab" aria-selected="false">
+            Administrator Sign-In
+          </button>
+        </div>
+
+        <h2 id="loginHeading">Judge Panel Sign-In</h2>
+        <p id="loginSubtitle" class="login-subtitle">
+          Sign in with your assigned ECCU judge email and password to review project reports and submit official evaluations.
+        </p>
+
+        <div id="loginErrorBox" class="banner banner-danger hidden" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginEmail">Official Email Address</label>
+            <input id="loginEmail" type="email" autocomplete="username" placeholder="judge@chuka.ac.ke" required />
+          </div>
+
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block" style="margin-top:8px;padding:11px;">
+            Sign In to Judging Workspace
+          </button>
+        </form>
+
+        <div class="security-note">
+          <span>🔒</span>
+          <span>
+            Restricted institutional access. Role permissions are verified server-side against Chuka University ECCU Realtime Database security rules.
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       AUTHENTICATED APPLICATION SHELL
+       =================================================================== -->
+  <div id="appShell" class="app-shell hidden">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Institutional Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <img src="./assets/eccu-logo.png" alt="ECCU Logo" />
+        <div class="sidebar-brand-text">
+          <div class="org">ECCU · Chuka University</div>
+          <div class="title">Exhibition 2026 Portal</div>
+        </div>
+      </div>
+
+      <div class="sidebar-role-strip">
+        <span id="sidebarRoleLabel">JUDGE PANEL</span>
+        <span id="connBadge" class="conn-dot">Live Sync</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- JUDGE NAVIGATION -->
+        <div id="judgeNavList" class="hidden">
+          <div class="nav-section-label">Evaluation Workspace</div>
+          <button type="button" class="nav-item active" data-nav="judge-dashboard">
+            <span class="nav-item-left"><span>▣</span> <span>Dashboard</span></span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="analysis" data-sub="awaiting">
+            <span class="nav-item-left"><span>▤</span> <span>Project Analysis</span></span>
+            <span id="badgeAwaiting" class="nav-badge gold">0</span>
+          </button>
+          <div class="nav-sub">
+            <button type="button" class="nav-sub-item active" data-nav="analysis" data-sub="awaiting">
+              <span>• Awaiting Assessment</span>
+              <span id="badgeAwaitingSub" class="mono">0</span>
+            </button>
+            <button type="button" class="nav-sub-item" data-nav="analysis" data-sub="assessed">
+              <span>• Assessed Projects</span>
+              <span id="badgeAssessedSub" class="mono">0</span>
+            </button>
+          </div>
+
+          <button type="button" class="nav-item" data-nav="results">
+            <span class="nav-item-left"><span>▥</span> <span>Results &amp; Rankings</span></span>
+          </button>
+          <button type="button" class="nav-item" data-nav="guidelines">
+            <span class="nav-item-left"><span>ⓘ</span> <span>Judging Guidelines</span></span>
+          </button>
+
+          <div class="nav-section-label">Account</div>
+          <button type="button" class="nav-item" data-nav="profile">
+            <span class="nav-item-left"><span>◉</span> <span>My Profile</span></span>
+          </button>
+        </div>
+
+        <!-- ADMINISTRATOR NAVIGATION -->
+        <div id="adminNavList" class="hidden">
+          <div class="nav-section-label">Exhibition Control</div>
+          <button type="button" class="nav-item active" data-nav="admin-dashboard">
+            <span class="nav-item-left"><span>▣</span> <span>Dashboard</span></span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="projects" data-sub="list">
+            <span class="nav-item-left"><span>▤</span> <span>Projects Management</span></span>
+            <span id="badgeAdminProjects" class="nav-badge">0</span>
+          </button>
+          <div class="nav-sub">
+            <button type="button" class="nav-sub-item active" data-nav="projects" data-sub="list">
+              <span>• All Projects</span>
+            </button>
+            <button type="button" class="nav-sub-item" data-nav="projects" data-sub="add">
+              <span>• Upload Project</span>
+            </button>
+          </div>
+
+          <button type="button" class="nav-item" data-nav="analysis" data-sub="awaiting">
+            <span class="nav-item-left"><span>◫</span> <span>Project Analysis</span></span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="judges">
+            <span class="nav-item-left"><span>♙</span> <span>Judges Management</span></span>
+            <span id="badgeAdminJudges" class="nav-badge">0</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="monitoring">
+            <span class="nav-item-left"><span>⊞</span> <span>Assessment Monitoring</span></span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="results">
+            <span class="nav-item-left"><span>▥</span> <span>Results &amp; Rankings</span></span>
+          </button>
+          <button type="button" class="nav-item" data-nav="guidelines">
+            <span class="nav-item-left"><span>ⓘ</span> <span>Judging Guidelines</span></span>
+          </button>
+
+          <div class="nav-section-label">Governance</div>
+          <button type="button" class="nav-item" data-nav="settings">
+            <span class="nav-item-left"><span>⚙</span> <span>System Settings</span></span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="audit">
+            <span class="nav-item-left"><span>⛨</span> <span>Audit Logs</span></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div id="sideUserName" class="name">User</div>
+          <div id="sideUserEmail" class="email">user@chuka.ac.ke</div>
+        </div>
+        <button type="button" id="logoutBtn" class="btn-logout">
+          <span>↪</span> <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="main-wrap">
+      <!-- Mobile Navigation Header -->
+      <header id="mobileBar" class="mobile-bar">
+        <div class="mobile-bar-left">
+          <button type="button" id="hamburgerBtn" class="hamburger-btn" aria-label="Open menu">☰</button>
+          <img src="./assets/eccu-logo.png" alt="ECCU" />
+          <strong id="mobilePageTitle" style="font-size:14px;">Dashboard</strong>
+        </div>
+        <span id="mobileStageBadge" class="badge badge-amber">Stage 1</span>
+      </header>
+
+      <!-- Desktop Institutional Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <img src="./assets/eccu-logo.png" alt="ECCU Crest" class="topbar-crest" />
+          <div>
+            <h1 id="topPageTitle">Dashboard</h1>
+            <div id="topPageSub" class="topbar-sub">
+              Engineering Club of Chuka University · Friday, 4 December 2026 · BSL003
+            </div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span id="stagePill" class="stage-pill">Phase 1: Technical Report Assessment (50 Marks)</span>
+          <span id="deadlinePill" class="badge badge-muted">Deadline: —</span>
+          <span id="topUserPill" class="badge badge-navy">Judge</span>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <!-- ===============================================================
+             1. JUDGE DASHBOARD
+             =============================================================== -->
+        <section id="page-judge-dashboard" class="page-view">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Submitted Projects</div>
+              <div id="jKpiTotal" class="kpi-value">0</div>
+              <div class="kpi-foot">Active entries in exhibition</div>
+            </div>
+            <div class="kpi-card green">
+              <div class="kpi-label">Assessed by You</div>
+              <div id="jKpiAssessed" class="kpi-value">0</div>
+              <div id="jKpiAssessedFoot" class="kpi-foot">Completed for active stage</div>
+            </div>
+            <div class="kpi-card gold">
+              <div class="kpi-label">Awaiting Assessment</div>
+              <div id="jKpiPending" class="kpi-value">0</div>
+              <div class="kpi-foot">Pending your evaluation</div>
+            </div>
+            <div class="kpi-card blue">
+              <div class="kpi-label">Completion Progress</div>
+              <div id="jKpiPercent" class="kpi-value">0%</div>
+              <div class="progress-track"><div id="jProgressFill" class="progress-fill gold" style="width:0%"></div></div>
+              <div id="jProgressLabel" class="kpi-foot">0 of 0 completed</div>
+            </div>
+          </div>
+
+          <div id="jAnnouncementsBox"></div>
+
+          <div class="dashboard-split">
+            <div class="card">
+              <div class="card-header">
+                <h2>Projects Awaiting Your Assessment</h2>
+                <button type="button" class="btn btn-outline btn-sm" data-nav="analysis" data-sub="awaiting">
+                  Open Full Queue →
+                </button>
+              </div>
+              <div id="jRecentProjects"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Recently Assessed by You</h2>
+                <button type="button" class="btn btn-outline btn-sm" data-nav="analysis" data-sub="assessed">
+                  View All Assessed
+                </button>
+              </div>
+              <div id="jRecentAssessed"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             2. ADMINISTRATOR DASHBOARD
+             =============================================================== -->
+        <section id="page-admin-dashboard" class="page-view">
+          <div class="kpi-grid-5">
+            <div class="kpi-card">
+              <div class="kpi-label">Active Projects</div>
+              <div id="aKpiProjects" class="kpi-value">0</div>
+              <div class="kpi-foot">Registered submissions</div>
+            </div>
+            <div class="kpi-card blue">
+              <div class="kpi-label">Active Judges</div>
+              <div id="aKpiJudges" class="kpi-value">0</div>
+              <div class="kpi-foot">Authorised panel members</div>
+            </div>
+            <div class="kpi-card green">
+              <div class="kpi-label">Submitted Evaluations</div>
+              <div id="aKpiCompleted" class="kpi-value">0</div>
+              <div id="aKpiCompletedFoot" class="kpi-foot">Part A evaluations logged</div>
+            </div>
+            <div class="kpi-card gold">
+              <div class="kpi-label">Pending Evaluations</div>
+              <div id="aKpiPending" class="kpi-value">0</div>
+              <div class="kpi-foot">Remaining across panel</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Overall Completion</div>
+              <div id="aKpiPercent" class="kpi-value">0%</div>
+              <div class="progress-track"><div id="aProgressFill" class="progress-fill" style="width:0%"></div></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-header">
+              <h2>Quick Administrative Actions</h2>
+              <span id="aSystemStatusBadge" class="badge badge-green">System Active</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" data-nav="projects" data-sub="add">+ Upload New Project</button>
+              <button type="button" class="btn btn-blue" data-nav="judges">+ Register Judge</button>
+              <button type="button" class="btn btn-outline" data-nav="monitoring">⊞ Assessment Monitoring Matrix</button>
+              <button type="button" class="btn btn-outline" data-nav="settings">⚙ Stage &amp; Portal Settings</button>
+              <button type="button" class="btn btn-gold" data-nav="results">▥ Results &amp; Export</button>
+            </div>
+          </div>
+
+          <div id="aAnnouncementsBox"></div>
+
+          <div class="dashboard-split">
+            <div class="card">
+              <div class="card-header">
+                <h2>Project Evaluation Coverage</h2>
+                <button type="button" class="btn btn-outline btn-sm" data-nav="monitoring">Full Matrix</button>
+              </div>
+              <div id="aProjectProgressChart" class="bar-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Judge Panel Activity</h2>
+                <button type="button" class="btn btn-outline btn-sm" data-nav="judges">Manage Panel</button>
+              </div>
+              <div id="aJudgeActivityList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             3. PROJECT ANALYSIS (AWAITING & ASSESSED)
+             =============================================================== -->
+        <section id="page-analysis" class="page-view">
+          <div class="tab-bar">
+            <button type="button" id="analysisTabAwaiting" class="tab-btn active">Awaiting Assessment</button>
+            <button type="button" id="analysisTabAssessed" class="tab-btn">Assessed Projects</button>
+            <div style="margin-left:auto;display:flex;gap:6px;">
+              <button type="button" id="viewToggleTable" class="btn btn-outline btn-sm">Table View</button>
+              <button type="button" id="viewToggleCards" class="btn btn-primary btn-sm">Card View</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <input id="analysisSearch" type="text" placeholder="Search by Project ID, title, or student name…" />
+            <select id="analysisFacultyFilter">
+              <option value="">All Faculties</option>
+            </select>
+            <select id="analysisStageFilter">
+              <option value="">All Development Stages</option>
+            </select>
+          </div>
+
+          <div id="analysisContainer"></div>
+        </section>
+
+        <!-- ===============================================================
+             4. SPLIT-SCREEN PROJECT ASSESSMENT WORKSPACE
+             =============================================================== -->
+        <section id="page-assess" class="page-view">
+          <div class="workspace-header">
+            <div class="workspace-header-top">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span id="assessProjectId" class="badge badge-navy mono">ECCU-001</span>
+                  <span id="assessStageBadge" class="badge badge-blue">Development Stage</span>
+                  <span id="assessStatusBadge" class="badge badge-amber">Awaiting Assessment</span>
+                </div>
+                <h2 id="assessTitle">Project Title</h2>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="toggleAbstractBtn" class="btn btn-outline btn-sm">Show Abstract</button>
+                <button type="button" id="assessBackBtn" class="btn btn-outline btn-sm">← Back to Projects</button>
+              </div>
+            </div>
+
+            <div class="workspace-meta-grid">
+              <span><strong>Participant(s):</strong> <span id="assessStudents">—</span></span>
+              <span><strong>Faculty:</strong> <span id="assessFaculty">—</span></span>
+              <span><strong>Department:</strong> <span id="assessDept">—</span></span>
+              <span id="assessRepWrap" class="hidden"><strong>Team Rep Contact:</strong> <span id="assessRepContact">—</span></span>
+            </div>
+
+            <div id="assessAbstractBox" class="abstract-box hidden"></div>
+          </div>
+
+          <!-- Mobile Report / Score Sheet Switcher -->
+          <div class="mobile-workspace-tabs">
+            <button type="button" id="mobTabPdf" class="tab-btn active">1. Technical Report (PDF)</button>
+            <button type="button" id="mobTabScore" class="tab-btn">2. Official Score Sheet</button>
+          </div>
+
+          <div class="assess-split">
+            <!-- Left Panel: Embedded Google Drive PDF Viewer -->
+            <div id="pdfPanel" class="pdf-panel">
+              <div class="pdf-toolbar">
+                <div style="font-size:13px;font-weight:700;color:var(--navy);">
+                  Technical Report Preview
+                </div>
+                <div class="pdf-controls">
+                  <button type="button" id="pdfZoomOut" class="btn btn-outline btn-sm" title="Zoom out">−</button>
+                  <span id="pdfZoomLabel" class="mono" style="font-size:12px;padding:0 4px;">100%</span>
+                  <button type="button" id="pdfZoomIn" class="btn btn-outline btn-sm" title="Zoom in">+</button>
+                  <button type="button" id="pdfZoomReset" class="btn btn-outline btn-sm">Fit</button>
+                  <button type="button" id="pdfReloadBtn" class="btn btn-outline btn-sm">↻ Reload</button>
+                  <a id="pdfOpenExt" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm">
+                    Open in Drive ↗
+                  </a>
+                </div>
+              </div>
+              <div id="pdfFallbackNotice" class="banner banner-info" style="margin:10px;font-size:12.5px;">
+                If the embedded viewer displays a permission prompt, ensure you are signed into your authorised Google account in this browser or click <strong>Open in Drive ↗</strong>.
+              </div>
+              <div class="pdf-viewport">
+                <iframe id="pdfFrame" title="Project Technical Report PDF" allow="autoplay"></iframe>
+              </div>
+            </div>
+
+            <!-- Right Panel: Official ECCU Score Sheet -->
+            <div id="scorePanel" class="score-panel">
+              <div class="part-switcher" role="tablist">
+                <button type="button" id="partTabA" class="part-tab active" data-part="partA">
+                  Part A (50)<br /><span style="font-weight:400;font-size:11px;">Technical Report</span>
+                </button>
+                <button type="button" id="partTabB" class="part-tab" data-part="partB">
+                  Part B (30)<br /><span style="font-weight:400;font-size:11px;">Presentation &amp; Demonstration</span>
+                </button>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+                <span style="font-size:12px;color:var(--muted);">Award 0 to Max in <strong>0.5-mark increments</strong>.</span>
+                <button type="button" id="toggleScaleBtn" class="btn btn-outline btn-sm">Performance Scale</button>
+              </div>
+
+              <div id="scaleDrawer" class="banner banner-gold hidden" style="font-size:12px;">
+                <strong>Official §7 Common Performance Scale:</strong><br />
+                • <strong>0 — Not demonstrated:</strong> Absent, unsupported or not presented.<br />
+                • <strong>Limited:</strong> Weak, incomplete or materially inaccurate.<br />
+                • <strong>Satisfactory:</strong> Meets basic expectation with notable gaps.<br />
+                • <strong>Good:</strong> Strong and mostly complete, with minor weaknesses.<br />
+                • <strong>Excellent:</strong> Comprehensive, convincing and technically strong.<br />
+                <em>Note: “Not applicable” must not be used to remove a criterion.</em>
+              </div>
+
+              <div id="rubricPartHeader" class="banner banner-info" style="font-size:12.5px;"></div>
+
+              <div id="evalLockBanner" class="banner banner-success hidden"></div>
+
+              <div id="criteriaContainer"></div>
+
+              <div class="running-total-box">
+                <div>
+                  <div id="runningTotalLabel" style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#c9d6e8;">
+                    Part A Running Total
+                  </div>
+                  <div id="runningTotalSub" style="font-size:11.5px;color:#9eb3ce;">
+                    0 of 13 criteria scored
+                  </div>
+                </div>
+                <div id="runningTotalValue" class="score-big">0.0 / 30</div>
+              </div>
+
+              <div class="field">
+                <label for="evalStrengths">Strengths / What the Project Did Well</label>
+                <textarea id="evalStrengths" placeholder="Record specific technical, analytical, or documentation strengths…"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="evalRecommendations">Recommendations / Areas for Improvement</label>
+                <textarea id="evalRecommendations" placeholder="Provide constructive engineering recommendations for the team…"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="evalNotes">Additional Judge Notes / Evidence</label>
+                <textarea id="evalNotes" placeholder="Optional supporting notes on calculations, evidence, or moderation…"></textarea>
+              </div>
+
+              <div id="evalInlineMsg" class="banner banner-danger hidden"></div>
+
+              <button type="button" id="submitEvalBtn" class="btn btn-primary btn-block" style="padding:11px;">
+                Review &amp; Submit Official Assessment
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             5. ADMIN: PROJECTS MANAGEMENT
+             =============================================================== -->
+        <section id="page-projects" class="page-view">
+          <div class="tab-bar">
+            <button type="button" id="projTabList" class="tab-btn active">All Registered Projects</button>
+            <button type="button" id="projTabAdd" class="tab-btn">+ Upload New Project</button>
+          </div>
+
+          <div id="projListSection">
+            <div class="filter-bar">
+              <input id="projSearch" type="text" placeholder="Search Project ID, title, student, or reg. no…" />
+              <select id="projFacultyFilter">
+                <option value="">All Faculties</option>
+              </select>
+              <select id="projStatusFilter">
+                <option value="active">Active Projects Only</option>
+                <option value="archived">Archived Projects</option>
+                <option value="all">All Projects</option>
+              </select>
+            </div>
+            <div id="adminProjectsTableWrap"></div>
+          </div>
+
+          <div id="projAddSection" class="hidden">
+            <div class="card" style="max-width:860px;">
+              <div class="card-header">
+                <h2>Register Exhibition Project</h2>
+                <span class="badge badge-navy">ECCU 2026 Registry</span>
+              </div>
+
+              <div class="banner banner-gold">
+                <strong>Google Drive Access Policy:</strong> Store all student PDF reports in a restricted ECCU Google Drive folder shared explicitly with authorised judge email accounts. Do not use public “Anyone with the link” sharing for student submissions.
+              </div>
+
+              <form id="addProjectForm">
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="pTitle">Project Title *</label>
+                    <input id="pTitle" type="text" required placeholder="e.g., Autonomous Microgrid Load Controller" />
+                  </div>
+                  <div class="field">
+                    <label for="pCode">Project ID (Leave blank for auto ECCU-001)</label>
+                    <input id="pCode" type="text" class="mono" placeholder="Auto-generated (e.g., ECCU-001)" />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="pStudents">Participant / Team Member Names *</label>
+                    <input id="pStudents" type="text" required placeholder="Full names separated by commas" />
+                  </div>
+                  <div class="field">
+                    <label for="pRegNumbers">Registration Numbers (Prefix e.g. EB24/...)</label>
+                    <input id="pRegNumbers" type="text" class="mono" placeholder="e.g., EB24/67189/23, EB24/74501/24" />
+                  </div>
+                </div>
+
+                <div class="form-grid-3">
+                  <div class="field">
+                    <label for="pFaculty">Faculty / School *</label>
+                    <input id="pFaculty" type="text" required value="Faculty of Science, Engineering and Technology" />
+                  </div>
+                  <div class="field">
+                    <label for="pDept">Department *</label>
+                    <input id="pDept" type="text" required placeholder="e.g., Electrical & Electronic Engineering" />
+                  </div>
+                  <div class="field">
+                    <label for="pRepContact">Team Representative Contact</label>
+                    <input id="pRepContact" type="text" placeholder="Phone or student email" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="pStage">Declared Project Development Stage (§5.2) *</label>
+                  <select id="pStage" required></select>
+                </div>
+
+                <div class="field">
+                  <label for="pAbstract">
+                    <span>Project Abstract (Max 250 words per §5) *</span>
+                    <span id="abstractWordCount" class="mono" style="font-weight:500;">0 / 250 words</span>
+                  </label>
+                  <textarea id="pAbstract" required rows="4" placeholder="Concise summary of problem, engineering methodology, validation evidence, and outcomes…"></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="pReportUrl">Google Drive PDF Link *</label>
+                  <input id="pReportUrl" type="url" required placeholder="https://drive.google.com/file/d/FILE_ID/view?usp=sharing" />
+                  <div class="field-hint">
+                    Accepts standard Google Drive file URLs (<code>/file/d/&lt;ID&gt;/view</code> or <code>?id=&lt;ID&gt;</code>) and converts automatically for embedded preview.
+                  </div>
+                </div>
+
+                <div id="addProjectMsg" class="banner hidden"></div>
+
+                <button type="submit" id="addProjectBtn" class="btn btn-primary">
+                  Save Project to Exhibition Registry
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             6. ADMIN: JUDGES MANAGEMENT
+             =============================================================== -->
+        <section id="page-judges" class="page-view">
+          <div class="card" style="max-width:860px;margin-bottom:20px;">
+            <div class="card-header">
+              <h2>Register &amp; Provision Judge Account</h2>
+              <span class="badge badge-blue">Firebase Auth + RTDB</span>
+            </div>
+
+            <div class="tab-bar" style="margin-bottom:14px;">
+              <button type="button" id="judgeProvisionTabDirect" class="tab-btn active">
+                Create New Judge Credentials (Isolated Auth)
+              </button>
+              <button type="button" id="judgeProvisionTabUid" class="tab-btn">
+                Link Existing Firebase Auth UID
+              </button>
+            </div>
+
+            <p class="field-hint" style="margin-bottom:14px;">
+              Creating a judge account uses an isolated secondary Firebase Auth session so your current Administrator session remains active and uninterrupted.
+            </p>
+
+            <form id="registerJudgeForm">
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="jName">Judge Full Name &amp; Title *</label>
+                  <input id="jName" type="text" required placeholder="e.g., Eng. Grace Wanjiku" />
+                </div>
+                <div class="field">
+                  <label for="jEmail">Judge Email Address *</label>
+                  <input id="jEmail" type="email" required placeholder="judge@chuka.ac.ke" />
+                </div>
+              </div>
+
+              <div id="directProvisionFields" class="form-grid-2">
+                <div class="field">
+                  <label for="jTempPass">Initial Temporary Password (Min 8 chars) *</label>
+                  <input id="jTempPass" type="text" placeholder="e.g., ECCU2026#Judge1" />
+                </div>
+                <div class="field">
+                  <label for="jSpec">Technical Specialization / Department</label>
+                  <input id="jSpec" type="text" placeholder="e.g., Embedded Systems & Control" />
+                </div>
+              </div>
+
+              <div id="uidProvisionFields" class="form-grid-2 hidden">
+                <div class="field">
+                  <label for="jExistingUid">Firebase Authentication UID *</label>
+                  <input id="jExistingUid" type="text" class="mono" placeholder="Paste UID from Firebase Console" />
+                </div>
+                <div class="field">
+                  <label for="jInstitution">Institution / Affiliation</label>
+                  <input id="jInstitution" type="text" value="Chuka University" />
+                </div>
+              </div>
+
+              <div id="registerJudgeMsg" class="banner hidden"></div>
+              <div id="provisionedCredsBox" class="banner banner-gold hidden"></div>
+
+              <button type="submit" id="registerJudgeBtn" class="btn btn-primary">
+                Register Judge in Panel
+              </button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Registered Judging Panel</h2>
+              <span class="badge badge-muted">Minimum 3 independent judges per §6</span>
+            </div>
+            <div id="adminJudgesTableWrap"></div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             7. ADMIN: ASSESSMENT MONITORING MATRIX
+             =============================================================== -->
+        <section id="page-monitoring" class="page-view">
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <h2>Evaluation Completion Matrix</h2>
+              <span id="monOverallText" class="badge badge-navy tabular">0 / 0 Completed</span>
+            </div>
+            <div class="progress-track"><div id="monOverallBar" class="progress-fill" style="width:0%"></div></div>
+            <p class="field-hint" style="margin-top:8px;">
+              Click any cell in the matrix below to inspect that judge's submitted rubric breakdown or apply an <strong>Audited Administrative Correction</strong>.
+            </p>
+          </div>
+
+          <div class="filter-bar">
+            <input id="monSearch" type="text" placeholder="Filter projects by ID or title…" />
+            <select id="monStageFilter">
+              <option value="activeStage">Active Stage Requirement</option>
+              <option value="partA">Part A (Written Documentation)</option>
+              <option value="partB">Part B (Oral Defence)</option>
+            </select>
+          </div>
+
+          <div id="monitoringMatrixWrap"></div>
+        </section>
+
+        <!-- ===============================================================
+             8. RESULTS & RANKINGS (SHARED BY JUDGES & ADMINS)
+             =============================================================== -->
+        <section id="page-results" class="page-view">
+          <div id="resultsStageNotice" class="banner banner-gold"></div>
+          <div id="resultsHiddenNotice" class="banner banner-danger hidden">
+            Results publication is currently restricted by the Exhibition Administrator.
+          </div>
+
+          <div id="resultsMainContent">
+            <div class="card" style="margin-bottom:20px;">
+              <div class="card-header">
+                <h2>Project Evaluation Summary</h2>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" id="exportCsvBtn" class="btn btn-outline btn-sm">⬇ Export CSV</button>
+                  <button type="button" id="exportExcelBtn" class="btn btn-primary btn-sm">⬇ Export Excel (.xls)</button>
+                </div>
+              </div>
+              <p class="field-hint" style="margin-top:0;margin-bottom:14px;">
+                Per §6 of the ECCU Judging Framework, criterion scores are averaged across valid judges without intermediate rounding; only final component and overall totals are rounded to two decimal places. Click any project row to inspect individual judge breakdowns and criterion averages.
+              </p>
+              <div id="resultsSummaryWrap"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 id="rankingsTitle">Provisional Ranking — Part A (Stage 1)</h2>
+                <span class="badge badge-navy">Official Tie-Break Engine Active</span>
+              </div>
+              <p id="rankingsRuleNote" class="field-hint" style="margin-top:0;margin-bottom:14px;"></p>
+              <div id="rankingsTableWrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             9. ADMIN: SYSTEM SETTINGS & ANNOUNCEMENTS
+             =============================================================== -->
+        <section id="page-settings" class="page-view">
+          <div class="dashboard-split" style="margin-top:0;">
+            <div class="card">
+              <div class="card-header">
+                <h2>Exhibition Stage &amp; Governance Controls</h2>
+                <span class="badge badge-navy">Live Configuration</span>
+              </div>
+
+              <form id="settingsForm">
+                <div class="field">
+                  <label for="setExhibitionName">Exhibition Title</label>
+                  <input id="setExhibitionName" type="text" required />
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="setEventDate">Exhibition Date</label>
+                    <input id="setEventDate" type="date" required />
+                  </div>
+                  <div class="field">
+                    <label for="setVenue">Exhibition Venue</label>
+                    <input id="setVenue" type="text" required />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="setStage">Active Assessment Stage</label>
+                  <select id="setStage">
+                    <option value="A">Phase 1 — Technical Report Assessment (Part A: 50 Marks)</option>
+                    <option value="AB">Phase 2 — Oral Presentation and Practical Demonstration (Part B: 30 Marks)</option>
+                  </select>
+                </div>
+
+                <div class="form-grid-3">
+                  <div class="field">
+                    <label for="setAssessmentOpen">Judge Scoring</label>
+                    <select id="setAssessmentOpen">
+                      <option value="true">Open (Accepting Scores)</option>
+                      <option value="false">Closed / Locked</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="setSubmissionsOpen">Project Registration</label>
+                    <select id="setSubmissionsOpen">
+                      <option value="true">Open</option>
+                      <option value="false">Closed</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="setResultsVisible">Judge Results View</label>
+                    <select id="setResultsVisible">
+                      <option value="true">Visible to Judges</option>
+                      <option value="false">Admin Only</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field"><label for="setDeadline">Assessment Deadline</label><input id="setDeadline" type="datetime-local" /></div>
+
+                <div id="settingsMsg" class="banner hidden"></div>
+
+                <button type="submit" id="saveSettingsBtn" class="btn btn-primary">
+                  Save &amp; Broadcast Settings
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Panel Announcements</h2>
+                <span class="badge badge-gold">Real-Time Noticeboard</span>
+              </div>
+
+              <form id="announcementForm" style="margin-bottom:18px;">
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="annTitle">Announcement Heading *</label>
+                    <input id="annTitle" type="text" required placeholder="e.g., Stage 1 Deadline Reminder" />
+                  </div>
+                  <div class="field">
+                    <label for="annPriority">Priority</label>
+                    <select id="annPriority">
+                      <option value="normal">Standard Notice</option>
+                      <option value="urgent">Urgent Action</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="annMessage">Message to Judges *</label>
+                  <textarea id="annMessage" rows="2" required placeholder="Enter official notice for judging panel…"></textarea>
+                </div>
+                <button type="submit" id="postAnnouncementBtn" class="btn btn-blue btn-sm">
+                  Publish Announcement
+                </button>
+              </form>
+
+              <div id="adminAnnouncementsList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             10. ADMIN: AUDIT LOGS
+             =============================================================== -->
+        <section id="page-audit" class="page-view">
+          <div class="card">
+            <div class="card-header">
+              <h2>Administrative Governance &amp; Score Correction Audit Trail</h2>
+              <span class="badge badge-navy">Immutable Log</span>
+            </div>
+
+            <div class="filter-bar">
+              <input id="auditSearch" type="text" placeholder="Search by project ID, judge, administrator, or reason…" />
+              <select id="auditActionFilter">
+                <option value="">All Audit Events</option>
+                <option value="SCORE_CORRECTION">Score Corrections</option>
+                <option value="SETTINGS_UPDATE">Settings Updates</option>
+                <option value="PROJECT_CREATED">Project Registrations</option>
+                <option value="PROJECT_UPDATED">Project Edits / Archive</option>
+                <option value="JUDGE_REGISTERED">Judge Registrations</option>
+                <option value="JUDGE_STATUS_CHANGED">Judge Access Changes</option>
+              </select>
+            </div>
+
+            <div id="auditLogsTableWrap"></div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             11. JUDGE: MY PROFILE
+             =============================================================== -->
+        <section id="page-guidelines" class="page-view">
+          <div class="page-heading"><div><h1>Judging Guidelines</h1><p>ECCU Engineering Exhibition 2026 · Official two-part assessment framework</p></div></div>
+          <div class="card" style="padding:22px;">
+            <h2>Assessment structure</h2>
+            <p><strong>Part A — Technical Report Assessment: 50 marks.</strong> Completed during Phase 1.</p>
+            <p><strong>Part B — Oral Presentation and Practical Demonstration: 30 marks.</strong> Completed during Phase 2, activated by the administrator.</p>
+            <p><strong>Total: 80 marks.</strong> Every submitted project proceeds to Phase 2. There is no score threshold or capacity-based shortlisting.</p>
+            <div id="guidelinesCriteria"></div>
+            <h2>Scoring guidance</h2><p>Score each criterion from zero to its maximum in 0.5-mark increments. Use the full range and judge the evidence, not assumptions. Do not mark a criterion “not applicable” to remove it; assess equivalent evidence appropriate to the project type and development stage, or score the evidence actually presented.</p>
+            <ul><li><strong>0 — Not demonstrated:</strong> no relevant evidence or criterion not addressed.</li><li><strong>Limited:</strong> weak, incomplete or materially inaccurate.</li><li><strong>Satisfactory:</strong> meets basic expectations but has notable gaps.</li><li><strong>Good:</strong> strong and mostly complete, with minor weaknesses.</li><li><strong>Excellent:</strong> comprehensive, convincing and technically strong.</li></ul>
+            <h2>Project stage and evidence</h2><p>A physical prototype is not mandatory. CAD, calculations, modelling, simulation, software, research or other appropriate technical evidence may demonstrate progress where suitable to the declared development stage.</p>
+            <h2>Fairness and impartiality</h2><p>Assessors must disclose personal, supervisory, financial or other conflicts of interest and must not assess a project where impartiality could reasonably be questioned. Assess each criterion once and avoid double counting the same evidence.</p>
+            <h2>Calculation of results</h2><p>Criterion averages are calculated across valid submitted judge scores before component totals are added. Do not round individual criterion averages. Round only the final reported total to two decimal places. Final percentage = (Final score ÷ 80) × 100. A project’s final ranking is available after both phases have been assessed; Phase 1 rankings are provisional.</p>
+          </div>
+        </section>
+
+        <section id="page-profile" class="page-view">
+          <div class="dashboard-split" style="margin-top:0;">
+            <div class="card">
+              <div class="card-header">
+                <h2>Judge Credentials &amp; Role Profile</h2>
+                <span id="profStatus" class="badge badge-green">Active</span>
+              </div>
+              <table>
+                <tbody>
+                  <tr><th style="width:36%;">Full Name</th><td id="profName">—</td></tr>
+                  <tr><th>Email Address</th><td id="profEmail">—</td></tr>
+                  <tr><th>Institutional Role</th><td id="profRole">—</td></tr>
+                  <tr><th>Specialization</th><td id="profSpec">—</td></tr>
+                  <tr><th>Firebase User UID</th><td id="profUid" class="mono">—</td></tr>
+                  <tr><th>Assessment Progress</th><td id="profProgressSummary">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Update Account Password</h2>
+                <span class="badge badge-muted">Firebase Auth</span>
+              </div>
+              <form id="changePassForm">
+                <div class="field">
+                  <label for="curPass">Current Password *</label>
+                  <input id="curPass" type="password" required autocomplete="current-password" />
+                </div>
+                <div class="field">
+                  <label for="newPass">New Password (Min 8 characters) *</label>
+                  <input id="newPass" type="password" required minlength="8" autocomplete="new-password" />
+                </div>
+                <div class="field">
+                  <label for="confirmNewPass">Confirm New Password *</label>
+                  <input id="confirmNewPass" type="password" required minlength="8" autocomplete="new-password" />
+                </div>
+                <div id="changePassMsg" class="banner hidden"></div>
+                <button type="submit" id="changePassBtn" class="btn btn-primary">Update Password</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODALS
+       =================================================================== -->
+
+  <!-- 1. Pre-Submission Confirmation Modal -->
+  <div id="confirmSubmitModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmSubmitTitle">
+    <div class="modal-dialog" style="max-width:620px;">
+      <div class="modal-head">
+        <h2 id="confirmSubmitTitle">Confirm Official Score Submission</h2>
+        <button type="button" id="confirmCancelTop" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <div id="confirmSubmitBody" class="modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" id="confirmCancelBtn" class="btn btn-outline">Cancel &amp; Review</button>
+        <button type="button" id="confirmProceedBtn" class="btn btn-primary">Confirm &amp; Lock Submission</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Detailed Project Results & Criterion Breakdown Modal -->
+  <div id="resultDetailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resultModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="resultModalTitle">Project Evaluation Breakdown</h2>
+          <div id="resultModalSub" style="font-size:12.5px;color:var(--muted);"></div>
+        </div>
+        <button type="button" id="resultModalClose" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <div id="resultModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 3. Score Sheet Inspector & Admin Audited Correction Modal -->
+  <div id="evalInspectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="inspectModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="inspectModalTitle">Submitted Evaluation Record</h2>
+          <div id="inspectModalSub" style="font-size:12.5px;color:var(--muted);"></div>
+        </div>
+        <button type="button" id="inspectModalClose" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <div id="inspectModalBody" class="modal-body"></div>
+      <div id="inspectModalFoot" class="modal-foot"></div>
+    </div>
+  </div>
+
+  <!-- 4. Admin Edit Project Modal -->
+  <div id="editProjectModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2>Edit Project &amp; Report Link</h2>
+        <button type="button" id="editProjectClose" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <form id="editProjectForm">
+        <div class="modal-body">
+          <input type="hidden" id="editProjId" />
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="editProjTitle">Project Title *</label>
+              <input id="editProjTitle" type="text" required />
+            </div>
+            <div class="field">
+              <label for="editProjActive">Registry Status</label>
+              <select id="editProjActive">
+                <option value="true">Active (Visible to Judges)</option>
+                <option value="false">Archived (Excluded from Judging)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="editProjStudents">Participant Names *</label>
+              <input id="editProjStudents" type="text" required />
+            </div>
+            <div class="field">
+              <label for="editProjReg">Registration Numbers</label>
+              <input id="editProjReg" type="text" class="mono" />
+            </div>
+          </div>
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="editProjFaculty">Faculty *</label>
+              <input id="editProjFaculty" type="text" required />
+            </div>
+            <div class="field">
+              <label for="editProjDept">Department</label>
+              <input id="editProjDept" type="text" />
+            </div>
+            <div class="field">
+              <label for="editProjContact">Team Rep Contact</label>
+              <input id="editProjContact" type="text" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="editProjStage">Development Stage *</label>
+            <select id="editProjStage" required></select>
+          </div>
+          <div class="field">
+            <label for="editProjAbstract">Abstract</label>
+            <textarea id="editProjAbstract" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label for="editProjReportUrl">Google Drive PDF Link *</label>
+            <input id="editProjReportUrl" type="url" required />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" id="editProjectCancel" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="editProjectSaveBtn" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Host -->
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
