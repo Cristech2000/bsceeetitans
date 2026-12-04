@@ -129,9 +129,18 @@ export function computeProjectMetrics(project, projectEvalMap = {}, settings = {
   const partAEvals=judgeEntries.filter(j=>j.partA), partBEvals=judgeEntries.filter(j=>j.partB);
   const partA=computePartAverages(RUBRIC.partA,partAEvals,"partA");
   const partB=computePartAverages(RUBRIC.partB,partBEvals,"partB");
-  // The official framework requires at least three valid judges for each component.
-  const allPartsAvailable=partA.count >= 3 && partB.count >= 3 && partA.rawTotal!==null && partB.rawTotal!==null;
-  const rawCombined=allPartsAvailable ? partA.rawTotal+partB.rawTotal : null;
+// A combined score can be calculated once both components have submitted scores.
+// The three-judge requirement remains a separate completeness check.
+const allPartsAvailable =
+  partA.count >= 3 &&
+  partB.count >= 3 &&
+  partA.rawTotal !== null &&
+  partB.rawTotal !== null;
+
+const rawCombined =
+  partA.rawTotal !== null && partB.rawTotal !== null
+    ? partA.rawTotal + partB.rawTotal
+    : null;
   const finalScore=rawCombined!==null ? Number(rawCombined.toFixed(2)) : null;
   const finalPercent=rawCombined!==null ? Number((rawCombined/80*100).toFixed(2)) : null;
   return {project,judgeEntries,partA,partB,allPartsAvailable,rawCombined,finalScore,finalPercent};
