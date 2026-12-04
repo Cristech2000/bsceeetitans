@@ -2120,8 +2120,7 @@ function renderResultsAndRankings() {
     <td class="tabular"><strong>${m.finalScore===null?"—":`${m.finalScore.toFixed(2)} (${m.finalPercent.toFixed(2)}%)`}</strong></td>
     <td><span class="badge ${m.allPartsAvailable ? "badge-green" : "badge-amber"}">${m.allPartsAvailable ? "Fully assessed" : `A: ${m.partA.count}/3 · B: ${m.partB.count}/3`}</span> <button type="button" class="btn btn-outline btn-sm" data-result-detail="${safe(m.project.projectId)}">View Details</button></td></tr>`).join("")}</tbody></table></div>`:
     `<p style="color:var(--muted)">No active projects available.</p>`;
-  const hasFinal = phase2 && metrics.length > 0 &&
-  metrics.every(m => m.finalScore !== null);
+  const hasFinal = phase2 && metrics.some(m => m.finalScore !== null);
 $("rankingsTitle").textContent = hasFinal
   ? "Combined Exhibition Ranking — /80"
   : "Provisional Ranking — Part A /50";
@@ -2131,15 +2130,27 @@ $("rankingsRuleNote").textContent = hasFinal
   : "Provisional rankings are based on Part A assessments. Combined scores will appear as soon as both components have submitted scores.";
 
 const ranked = hasFinal
-  ? metrics.filter(m => m.finalScore !== null).sort(compareFinalExhibition)
-  : metrics.filter(m => m.partA.count >= 3 && m.partA.roundedTotal !== null).sort(compareProvisionalPartA);
+  ? metrics
+      .filter(m => m.finalScore !== null || m.partA.roundedTotal !== null)
+      .sort((a, b) => {
+        if (a.finalScore === null) return 1;
+        if (b.finalScore === null) return -1;
+        return compareFinalExhibition(a, b);
+      })
+  : metrics
+      .filter(m => m.partA.count >= 3 && m.partA.roundedTotal !== null)
+      .sort(compareProvisionalPartA);
   $("rankingsTableWrap").innerHTML=ranked.length?`<div class="table-wrap"><table><thead><tr>
     <th>Pos</th><th>Project ID</th><th>Project Title</th><th>Part A (/50)</th><th>Part B (/30)</th><th>${hasFinal?"Final (/80)":"Provisional (/50)"}</th><th>Percentage</th><th>Judges</th><th>Status</th>
     </tr></thead><tbody>${ranked.map((m,i)=>`<tr><td><strong>#${i+1}</strong></td><td class="mono">${safe(m.project.projectId)}</td>
     <td>${safe(m.project.title)}</td><td class="tabular">${m.partA.roundedTotal?.toFixed(2)??"—"}</td>
     <td class="tabular">${m.partB.roundedTotal?.toFixed(2)??"—"}</td>
-    <td class="tabular"><strong>${hasFinal?m.finalScore.toFixed(2):m.partA.roundedTotal.toFixed(2)}</strong></td>
-    <td class="tabular">${hasFinal?m.finalPercent.toFixed(2):((m.partA.rawTotal/50)*100).toFixed(2)}%</td>
+    <td class="tabular"><strong>${m.finalScore !== null
+  ? m.finalScore.toFixed(2)
+  : "Pending"}</strong></td>
+    <td class="tabular">${m.finalPercent !== null
+  ? m.finalPercent.toFixed(2) + "%"
+  : "Pending"}</td>
     <td class="tabular">${hasFinal?`${m.partA.count} / ${m.partB.count}`:m.partA.count}</td>
     <td><span class="badge ${hasFinal?"badge-green":"badge-amber"}">${hasFinal
   ? (m.allPartsAvailable ? "Panel complete" : "Panel incomplete")
