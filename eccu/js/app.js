@@ -2338,19 +2338,7 @@ $("settingsForm").onsubmit = async (e) => {
       if (assignedA.length < 3 || assignedB.length < 3 || activeProjects.length === 0) {
         throw new Error("Phase 2 cannot be activated until at least three active judges are allocated to each part and active projects are registered.");
       }
-      const pendingA = [];
-      for (const project of activeProjects) {
-        for (const judge of assignedA) {
-          if (getJudgeProjectEval(project.projectId, judge.uid).partA?.status !== "submitted") {
-            pendingA.push(`${project.projectId} — ${judge.name}`);
-          }
-        }
-      }
-      if (pendingA.length) {
-        const preview = pendingA.slice(0, 8).join("\n");
-        const more = pendingA.length > 8 ? `\n…and ${pendingA.length - 8} more.` : "";
-        throw new Error(`Phase 2 is not ready. ${pendingA.length} assigned Part A assessment(s) are still pending:\n${preview}${more}`);
-      }
+      
     }
     await update(ref(database, "settings/exhibition"), payload);
     await writeAuditLog({
